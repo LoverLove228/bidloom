@@ -159,7 +159,7 @@ The Telegram session file and `.env` are stored outside Git. Real collection lim
 
 ## Live demo
 
-**Sandbox:** [BIDLOOM_DEMO_URL](BIDLOOM_DEMO_URL)
+**Sandbox:** [bidloom.onrender.com](https://bidloom.onrender.com)
 
 The public sandbox runs the real Streamlit application on Render's free web service against ten fictional publications in `demo/bidloom-demo.db`. No Telegram account, API key or external API is configured there, so searches against live sources are expected to report missing credentials. The container filesystem is ephemeral and resets when Render restarts the service. Demo content is synthetic and safe to explore.
 
