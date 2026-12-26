@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import time
 from datetime import timedelta
 from pathlib import Path
@@ -684,6 +685,7 @@ def test_telegram_monitor_job_cycle_and_stop(repo, settings):
 # Frozen / %APPDATA% data paths + settings
 # ---------------------------------------------------------------------------
 
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows %APPDATA% path semantics")
 def test_appdata_paths_for_frozen_mode(monkeypatch, tmp_path):
     monkeypatch.setenv("APPDATA", str(tmp_path / "Roaming"))
     monkeypatch.setenv("BIDLOOM_USE_APPDATA", "1")
