@@ -1,0 +1,102 @@
+{
+  "telegram": {
+    "enabled": true,
+    "public_channels": [
+      "freelance_orders",
+      "zakazy_freelance",
+      "frilans"
+    ],
+    "limit_per_channel": 25,
+    "public_preview": true,
+    "discovery": {
+      "web_queries": [
+        "site:t.me \"ищу разработчика\"",
+        "site:t.me \"#ищу\"",
+        "site:t.me \"нужен Telegram-бот\"",
+        "site:t.me \"нужен сайт\"",
+        "site:t.me \"looking for a developer\""
+      ],
+      "catalog_urls": []
+    }
+  },
+  "github": {
+    "enabled": true,
+    "limit_per_query": 12,
+    "queries": [
+      {
+        "q": "\"looking for a developer\" in:title is:issue is:open",
+        "label": "developers"
+      },
+      {
+        "q": "\"hire a developer\" in:title is:issue is:open",
+        "label": "hire"
+      },
+      {
+        "q": "\"bounty\" in:title is:issue is:open",
+        "label": "bounties"
+      },
+      {
+        "q": "\"willing to pay\" in:title is:issue is:open",
+        "label": "paid"
+      }
+    ],
+    "discussion_queries": []
+  },
+  "reddit": {
+    "enabled": true,
+    "use_pullpush_fallback": true,
+    "max_age_days": 120,
+    "oauth_searches": [
+      {
+        "subreddit": "forhire",
+        "query": null,
+        "limit": 100
+      },
+      {
+        "subreddit": "forhire",
+        "query": "hiring",
+        "limit": 50
+      },
+      {
+        "subreddit": "slavelabour",
+        "query": null,
+        "limit": 50
+      }
+    ],
+    "pullpush_queries": [
+      {
+        "subreddit": "forhire",
+        "size": 100
+      },
+      {
+        "subreddit": "slavelabour",
+        "size": 50
+      }
+    ],
+    "seller_title_tags": [
+      "[for hire]",
+      "[forhire]",
+      "(for hire)",
+      "[fh]",
+      "[offer]"
+    ]
+  },
+  "hackernews": {
+    "enabled": true,
+    "max_age_days": 21,
+    "limit_per_query": 20,
+    "queries": [
+      "freelancer",
+      "looking for a developer",
+      "need a developer",
+      "willing to pay",
+      "telegram bot",
+      "python script"
+    ]
+  },
+  "rss": {
+    "enabled": true,
+    "limit_per_feed": 20,
+    "feeds": []
+  }
+}

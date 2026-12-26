@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bidloom
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: BIDLOOM_DEMO_MODE
+        value: "true"
+      - key: LLM_ENABLED
+        value: "false"

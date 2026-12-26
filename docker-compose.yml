@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    container_name: bidloom-app
+    command: streamlit run app.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    restart: unless-stopped
+
+  scheduler:
+    build: .
+    container_name: bidloom-scheduler
+    command: python -m bidloom.cli run-scheduler
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    depends_on:
+      - app
+    restart: unless-stopped
